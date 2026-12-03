@@ -1,0 +1,404 @@
+{
+  "schema_version": "0.1",
+  "project": {
+    "id": "project-e8a230b5754f",
+    "name": "Lumen Desk",
+    "language": "en",
+    "description": "A small demonstration archive for a fictional note-formatting utility.",
+    "baseline": "Lumen Desk 0.2.0 · demonstration",
+    "brief": {
+      "stage": "Demonstration archive; no external product release is claimed.",
+      "environment": "Python 3.10+ and its standard library for the sample utility. Capsule desktop viewing optionally uses PySide6.",
+      "known_issues": [
+        "Sample release records have not been accepted or functionally verified. They demonstrate independent status fields."
+      ],
+      "next_step": "Browse builds and presets, inspect the selected source map, or preview a ZIP import."
+    }
+  },
+  "collections": [
+    {
+      "id": "overview",
+      "title": "Overview"
+    },
+    {
+      "id": "builds",
+      "title": "Builds"
+    },
+    {
+      "id": "docs",
+      "title": "Documentation"
+    },
+    {
+      "id": "library",
+      "title": "Archive and library"
+    },
+    {
+      "id": "history",
+      "title": "History"
+    },
+    {
+      "id": "imports",
+      "title": "Imported archives"
+    },
+    {
+      "id": "files",
+      "title": "All files"
+    },
+    {
+      "id": "ai",
+      "title": "For AI"
+    },
+    {
+      "id": "presets",
+      "title": "Presets",
+      "title_en": "Presets"
+    }
+  ],
+  "items": [
+    {
+      "id": "bootstrap-ai-bundle",
+      "type": "documentation",
+      "title": "Portable project context",
+      "collection": "ai",
+      "description": "Instructions, current state, decisions and source navigation.",
+      "file_ids": [
+        "bootstrap-doc-1",
+        "bootstrap-doc-2",
+        "bootstrap-doc-3",
+        "bootstrap-doc-4",
+        "bootstrap-doc-5"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "generated_bootstrap"
+      }
+    },
+    {
+      "id": "lumen-0.1.0",
+      "type": "release",
+      "title": "Lumen Desk · 0.1.0",
+      "collection": "builds",
+      "description": "A fictional source snapshot. The date is an archive label; successful execution is not claimed.",
+      "file_ids": [
+        "demo-8dcd2b4106fc8830"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      },
+      "version": "0.1.0",
+      "release_date": "2026-01-10",
+      "platform": "Python / source",
+      "series_id": "lumen-desk"
+    },
+    {
+      "id": "lumen-0.2.0",
+      "type": "release",
+      "title": "Lumen Desk · 0.2.0",
+      "collection": "builds",
+      "description": "A fictional source snapshot. The date is an archive label; successful execution is not claimed.",
+      "file_ids": [
+        "demo-6d24bee2f81a9293"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      },
+      "version": "0.2.0",
+      "release_date": "2026-02-14",
+      "platform": "Python / source",
+      "series_id": "lumen-desk"
+    },
+    {
+      "id": "guide",
+      "type": "documentation",
+      "title": "Lumen Desk · guide",
+      "collection": "docs",
+      "description": "A short guide for the fictional sample utility.",
+      "file_ids": [
+        "demo-c9e79bd9c348b385"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "preset-daylight",
+      "type": "preset",
+      "title": "Daylight",
+      "collection": "presets",
+      "description": "A synthetic appearance preset demonstrating the configurable gallery layout.",
+      "file_ids": [
+        "demo-7f91504d5a8f45ee",
+        "demo-bac1aa37585c44b5"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      },
+      "version": "1.0",
+      "preview_file_id": "demo-bac1aa37585c44b5"
+    },
+    {
+      "id": "preset-midnight",
+      "type": "preset",
+      "title": "Midnight",
+      "collection": "presets",
+      "description": "A synthetic appearance preset demonstrating the configurable gallery layout.",
+      "file_ids": [
+        "demo-4d851a15f9f840bb",
+        "demo-d4b4652173938055"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      },
+      "version": "1.0",
+      "preview_file_id": "demo-d4b4652173938055"
+    },
+    {
+      "id": "demo-review",
+      "type": "documentation",
+      "title": "Lumen Desk · context and sources",
+      "collection": "docs",
+      "description": "An explicit source map and synthetic state review. It does not claim that a real product was tested.",
+      "file_ids": [
+        "demo-a1fd254bef8ec68c",
+        "demo-f225c5bbff0e6b6e"
+      ],
+      "status": {
+        "channel": "unknown",
+        "integrity": "hash_recorded",
+        "functional": "not_tested",
+        "review": "unreviewed"
+      },
+      "source": {
+        "kind": "demonstration"
+      }
+    }
+  ],
+  "files": [
+    {
+      "id": "bootstrap-doc-1",
+      "path": "ai/SKILL.md",
+      "display_name": "SKILL.md",
+      "role": "AI instructions",
+      "presence": "present",
+      "source": {
+        "kind": "generated_bootstrap"
+      },
+      "sha256": "adaf458474ad74cacc9953e75b1777d79aa547f474bb460d9c1362f7f07d07fa",
+      "size_bytes": 14933
+    },
+    {
+      "id": "bootstrap-doc-2",
+      "path": "PROJECT_STATE.md",
+      "display_name": "PROJECT_STATE.md",
+      "role": "Current state",
+      "presence": "present",
+      "source": {
+        "kind": "generated_bootstrap"
+      },
+      "sha256": "0fd459f01661c02cec94c4721a56fd90dd4f18400a69e13fbded58e7b4513b64",
+      "size_bytes": 867
+    },
+    {
+      "id": "bootstrap-doc-3",
+      "path": "DECISIONS.md",
+      "display_name": "DECISIONS.md",
+      "role": "Decisions",
+      "presence": "present",
+      "source": {
+        "kind": "generated_bootstrap"
+      },
+      "sha256": "b49bc5f68c248f9f15f1f5e7e511145ee5c23add6679526fc4814ba58b5ff927",
+      "size_bytes": 102
+    },
+    {
+      "id": "bootstrap-doc-4",
+      "path": "SOURCE_MAP.md",
+      "display_name": "SOURCE_MAP.md",
+      "role": "Source map",
+      "presence": "present",
+      "source": {
+        "kind": "generated_bootstrap"
+      },
+      "sha256": "2a598dcbc166ad7f15df88f00562d139011b504f01256a7dde40b628a0024d83",
+      "size_bytes": 522
+    },
+    {
+      "id": "bootstrap-doc-5",
+      "path": "README_FIRST.md",
+      "display_name": "README_FIRST.md",
+      "role": "Entry point",
+      "presence": "present",
+      "source": {
+        "kind": "generated_bootstrap"
+      },
+      "sha256": "0555e0ba04b130d3c6f0ce0952a122db51f6207e2578f5e84f70d6ba822cef16",
+      "size_bytes": 621
+    },
+    {
+      "id": "demo-39e2ff01c2c01a3a",
+      "path": "src/lumen_notes.py",
+      "display_name": "lumen_notes.py",
+      "category": "source",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 220,
+      "sha256": "1c2e67038283a3fd3ac9ea4cb4f96361c6ebb9681448817cc00000346a0ec7ff",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-8dcd2b4106fc8830",
+      "path": "releases/Lumen_Desk_0.1.0.zip",
+      "display_name": "Lumen_Desk_0.1.0.zip",
+      "category": "release",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 312,
+      "sha256": "ba6c60fcbd0c1d831c0c1eeac54fc2913025946eee3f72be120950d153b5a631",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-6d24bee2f81a9293",
+      "path": "releases/Lumen_Desk_0.2.0.zip",
+      "display_name": "Lumen_Desk_0.2.0.zip",
+      "category": "release",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 312,
+      "sha256": "7eb417c67ae19a8baa903c9423ab7897a9fb905aaaba9b57954295c30ee09b2e",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-c9e79bd9c348b385",
+      "path": "docs/USER_GUIDE.md",
+      "display_name": "USER_GUIDE.md",
+      "category": "document",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 177,
+      "sha256": "13efa8864c7942d2940a50306dab09088d21b3a6b3b553064454d1cdf720b279",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-bac1aa37585c44b5",
+      "path": "presets/daylight.svg",
+      "display_name": "daylight.svg",
+      "category": "image",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 396,
+      "sha256": "13bfbc36cc13c78ceef6da89c818d7809c5b0e4137d70403562df617582b4bb6",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-7f91504d5a8f45ee",
+      "path": "presets/daylight.json",
+      "display_name": "daylight.json",
+      "category": "data",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 75,
+      "sha256": "7ec41fb67b82623d22097c8702340ce2a6045759a51ff2fc79e04dea590e35a7",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-d4b4652173938055",
+      "path": "presets/midnight.svg",
+      "display_name": "midnight.svg",
+      "category": "image",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 396,
+      "sha256": "f200cf52f18b98a13e5ce6c0ab138156925cd0b06d546f92380ca4fb5a8aeae5",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-4d851a15f9f840bb",
+      "path": "presets/midnight.json",
+      "display_name": "midnight.json",
+      "category": "data",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 75,
+      "sha256": "005282edf12c9f68955ad41fa83c724639fa08ee869c6e4032c22a17af0e385e",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-a1fd254bef8ec68c",
+      "path": "ai/WORKING_SOURCE.json",
+      "display_name": "WORKING_SOURCE.json",
+      "category": "data",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 520,
+      "sha256": "faf31a26559e4b069a8b89573829a36a2419c8da85cc6af46731c645a9aea026",
+      "source": {
+        "kind": "demonstration"
+      }
+    },
+    {
+      "id": "demo-f225c5bbff0e6b6e",
+      "path": "ai/VERSION_SUMMARY.json",
+      "display_name": "VERSION_SUMMARY.json",
+      "category": "data",
+      "role": "Demonstration material",
+      "presence": "present",
+      "size_bytes": 1197,
+      "sha256": "ad1ad074dca3e21af4c554b0f15077e8a3230019f3c28c543e5b8a5cff149b81",
+      "source": {
+        "kind": "demonstration"
+      }
+    }
+  ],
+  "events": []
+}

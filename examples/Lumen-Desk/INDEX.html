@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#101522">
+<title>Lumen Desk · Project Capsule</title>
+<style>
+:root{color-scheme:dark;--bg:#0c111b;--panel:#151d2c;--panel2:#1b2638;--panel3:#222f45;--stroke:#2d3a50;--soft:#a2b3ca;--text:#e9f0fb;--accent:#73d6cf;--accent2:#9cb9ff;--warning:#f1c57d;--good:#8ae1bb;--bad:#f49f9f;--radius:14px;--side:252px}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}.muted{color:var(--soft)}.tiny{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--stroke);background:#111827;height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;padding:23px 12px 15px;gap:22px;z-index:30}.brand{display:flex;align-items:center;gap:12px;padding:0 10px;min-width:0}.brand-symbol{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:13px;background:linear-gradient(135deg,#73d6cf,#8fa7ff);color:#0c1725;font-size:24px;font-weight:900;box-shadow:0 5px 24px #73d6cf17}.brand-text{min-width:0}.brand-text small{display:block;font-weight:800;color:var(--accent);letter-spacing:1.25px;font-size:10px}.brand-text strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav{display:grid;gap:3px}.nav-group{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#778ba7;padding:0 14px;margin:2px 0 7px}.navlink{min-height:43px;display:flex;align-items:center;gap:11px;color:#bdcce0;border-radius:10px;padding:10px 13px;font-weight:550}.navlink:hover{text-decoration:none;background:#1d2940;color:white}.navlink[aria-current=page]{background:#263c53;color:#fff;box-shadow:inset 3px 0 0 var(--accent)}.nav-icon{display:inline-grid;place-items:center;width:20px;font-size:16px;color:#86c5c8}.side-info{margin:auto 10px 0;padding:13px 12px;border-top:1px solid var(--stroke);font-size:12px;color:#90a2bd}.side-info b{color:#b8d2ef}.scrim{display:none}
+.workspace{min-width:0}.topbar{position:sticky;top:0;z-index:20;display:flex;gap:18px;align-items:center;padding:13px clamp(18px,3.5vw,44px);min-height:73px;background:#101725f5;border-bottom:1px solid var(--stroke);backdrop-filter:blur(14px)}.topbrand{display:flex;align-items:center;gap:10px;min-width:150px}.topbrand .crumb{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.topbrand small{display:block;color:#90a6be;font-size:11px}.menu-toggle{display:none}.search-wrap{flex:1;max-width:610px;min-width:0;display:flex;align-items:center;gap:9px;background:#1b2739;border:1px solid #35445c;border-radius:11px;padding:0 12px;transition:border .15s}.search-wrap:focus-within{border-color:var(--accent)}.search-icon{color:#99a9c0;font-size:18px}.search-wrap input{padding:11px 0;min-width:0;flex:1;min-height:46px;border:0;outline:none;color:#fff;background:transparent}.search-wrap input::placeholder{color:#95a5bb}.shortcut{font-size:11px;color:#90a2b8;border:1px solid #3c4b61;border-radius:5px;padding:2px 6px}.clear-search{border:0;background:transparent;min-width:34px;min-height:34px;font-size:19px;color:var(--soft)}.topstatus{margin-left:auto;color:var(--accent);border:1px solid #315a61;background:#193236;border-radius:999px;padding:5px 11px;white-space:nowrap;font-size:12px}
+.content{width:min(100%,1480px);padding:34px clamp(18px,3.5vw,44px) 90px;margin:0 auto}.content-header{margin-bottom:23px}.content-header h1{font-size:clamp(26px,3.5vw,38px);line-height:1.15;letter-spacing:-.7px;margin:8px 0 10px}.content-header p{margin:0;color:var(--soft);max-width:830px}.eyebrow{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750}.headline-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}.section-title{font-size:21px;letter-spacing:-.3px;margin:26px 0 15px}.section-title:first-child{margin-top:0}.section-note{color:var(--soft);margin:-5px 0 18px}.hero{border:1px solid #37516a;border-radius:18px;background:linear-gradient(112deg,#253650,#192a3b 66%,#173c40);padding:clamp(22px,4vw,36px);margin-bottom:23px}.hero h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.1px;line-height:1.1;margin:8px 0 12px}.hero p{color:#c2d1df;max-width:780px;margin:0}.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.stat{border-radius:999px;padding:6px 11px;background:#21354b;border:1px solid #426078;color:#d6e9f3;font-size:12px}.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}.stat-tile{background:var(--panel);border:1px solid var(--stroke);padding:16px 17px;border-radius:12px}.stat-tile b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.5px}.stat-tile small{display:block;color:var(--soft);margin-top:4px}.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:19px}.panel{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:19px}.panel h2{margin:0 0 12px;font-size:17px}.panel p{margin:0 0 12px;color:var(--soft)}.jump-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.jump{display:flex;gap:11px;align-items:center;background:var(--panel2);border:1px solid var(--stroke);border-radius:12px;padding:15px;min-height:68px;color:var(--text)}.jump:hover{text-decoration:none;border-color:#638c9f;background:#24384b}.jump-icon{font-size:24px;color:var(--accent)}.jump strong{display:block}.jump span.tiny{color:var(--soft);display:block}.update{padding:12px 0;border-bottom:1px solid var(--stroke)}.update:last-child{border:0}.workflow-feed{display:grid;gap:10px}.workflow-event{background:#111b29;border:1px solid var(--stroke);border-radius:11px;padding:13px 14px;overflow-wrap:anywhere}.workflow-failed{border-left:3px solid var(--bad)}.workflow-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}.workflow-heading time{color:var(--soft);font-size:11px}.workflow-title{font-size:13px;margin:9px 0 4px}.workflow-meta{font-size:11px;color:var(--soft)}.workflow-cmd{padding:9px;border-radius:8px;background:#0a1320;color:#b3c8e4;margin-top:9px;font-size:11px;white-space:pre-wrap}.workflow-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}.workflow-links:empty{display:none}.update time{color:var(--accent);font-size:12px}.update p{margin:4px 0 0!important;font-size:13px}.notice{background:#272a37;border-left:3px solid var(--warning);border-radius:0 10px 10px 0;padding:13px 16px;margin-bottom:20px;color:#e4dcd0;font-size:13px}.notice b{color:#ffe0aa}.success-notice{background:#17312f;border-left-color:var(--good)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 18px}.chip{min-height:42px;border:1px solid #3b4c65;background:#1d293b;color:#d2e0f1;padding:8px 13px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.chip:hover{background:#26384f}.chip[aria-pressed=true]{background:#2c4c5d;border-color:#6caeae;color:white}.toolright{margin-left:auto}.select{min-height:42px;min-width:142px;padding:8px 12px;color:#dfebff;background:#1d293b;border:1px solid #3b4c65;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr));gap:15px}.cards.list-mode{display:flex;flex-direction:column;gap:9px}.tile{min-width:0;background:var(--panel);border:1px solid var(--stroke);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.tile:hover{border-color:#526985}.tile-click{display:block;color:var(--text);flex:1;min-width:0}.tile-click:hover{text-decoration:none}.tile-info{padding:16px}.tile-kind{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:650}.tile h3{font-size:16px;margin:8px 0 7px;line-height:1.3}.tile p{font-size:13px;color:var(--soft);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tile-footer{border-top:1px solid #29364a;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:47px;font-size:12px;color:#99aec6}.tile-arrow{color:var(--accent);font-size:16px}.cover{aspect-ratio:16/9;width:100%;object-fit:contain;background:#090f19;display:block}.cover-empty{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#9cb5c8;background:radial-gradient(circle at 55% 45%,#25384b,#182638 58%,#141d2d);border-bottom:1px solid #2f3d52;font-size:12px}.cover-empty span:first-child{font-size:25px;color:#669ca4}.list-mode .tile{flex-direction:row}.list-mode .tile-click{display:flex;align-items:center}.list-mode .cover,.list-mode .cover-empty{width:155px;min-width:155px;aspect-ratio:16/9;border:0;border-right:1px solid var(--stroke)}.list-mode .tile-info{padding:13px 16px;flex:1;min-width:0}.list-mode .tile-info p{-webkit-line-clamp:1}.list-mode .tile-footer{border:0;border-left:1px solid var(--stroke);width:100px;flex-direction:column;justify-content:center}.status{display:inline-flex;gap:4px;align-items:center;border-radius:999px;border:1px solid #41506a;padding:3px 9px;font-size:11px;color:#c9d9ee;background:#233044}.status-ok{background:#16332d;border-color:#326c54;color:#93e8bf}.status-warn{background:#342b21;border-color:#756345;color:#f3cb86}.status-danger{background:#39252d;border-color:#82505a;color:#f8aaaa}
+.detail-head{display:flex;gap:18px;align-items:center;margin:10px 0 21px}.back-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:12px;color:#b5ccf5}.detail-head h1{font-size:clamp(26px,3vw,35px);margin:5px 0 8px;line-height:1.2}.detail-head p{color:var(--soft);margin:0}.detail-cover{width:240px;max-width:30%;border-radius:13px;overflow:hidden;border:1px solid var(--stroke)}.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.kv-cell{border:1px solid var(--stroke);border-radius:11px;padding:13px;background:var(--panel)}.kv-cell small{display:block;color:var(--soft);margin-bottom:5px}.file-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid #2b3a51;padding:14px 0}.file-row:last-child{border:0}.filename{font-weight:600;overflow-wrap:anywhere}.filepath{color:var(--soft);font-size:12px;overflow-wrap:anywhere;margin-top:3px}.file-sub{font-size:11px;color:#8facbd}.link-action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid #54768b;background:#273d50;border-radius:9px;color:#ebf5fa;padding:9px 13px;font-size:13px;white-space:nowrap}.link-action:hover{text-decoration:none;background:#365770}.unavailable{color:#aab7ca;font-size:12px;max-width:145px;text-align:right}.files-box{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:0 17px}.directory{margin-bottom:12px;border:1px solid var(--stroke);background:var(--panel);border-radius:12px;overflow:hidden}.directory summary{font-weight:650;cursor:pointer;padding:12px 15px;min-height:45px;display:flex;justify-content:space-between;gap:12px;align-items:center}.directory .files-box{border:0;border-radius:0;border-top:1px solid var(--stroke)}.directory-title{overflow-wrap:anywhere}.directory-count{font-size:12px;color:var(--soft);flex:none}.empty{border:1px dashed #526178;padding:36px 16px;text-align:center;border-radius:13px;color:var(--soft)}.breadcrumbs{color:var(--soft);font-size:12px}.breadcrumbs a{color:#bfd3f2}.breadcrumbs span{padding:0 7px;color:#6e839f}.tip{font-size:12px;color:#8ea5bd;margin-top:10px}.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:11px}.ai-box{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:17px}.ai-box strong{display:block;margin-bottom:8px}.ai-box p{font-size:13px;color:var(--soft);margin:0}.bottom-nav{display:none}.no-js{padding:26px max(18px,calc((100vw - 1100px)/2));max-width:100%}.no-js .static-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.no-js h1{font-size:clamp(27px,5vw,42px)}.no-js section{margin:26px 0}.no-js details{background:var(--panel);border:1px solid var(--stroke);border-radius:10px;margin:9px 0;padding:12px 15px}.no-js summary{cursor:pointer;min-height:36px}.no-js li{margin:8px 0;overflow-wrap:anywhere}.no-js .static-links a{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--stroke);border-radius:9px;padding:8px 12px;background:var(--panel2)}
+@media(max-width:1180px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.topstatus{display:none}}
+@media(max-width:800px){:root{--side:278px}.shell{display:block}.sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;width:var(--side);transform:translateX(-103%);transition:transform .18s ease;box-shadow:15px 0 50px #080d18a8;z-index:55;visibility:hidden;overflow-y:auto}.sidebar.is-open{transform:translateX(0);visibility:visible}.scrim.is-open{display:block;position:fixed;inset:0;background:#060b14b8;z-index:50;border:0;cursor:pointer}.topbar{padding:10px 16px 11px;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;min-height:0}.topbrand{display:flex;gap:10px;min-width:0}.menu-toggle{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--stroke);border-radius:10px;background:var(--panel2);font-size:19px}.topbrand .crumb{font-size:14px}.topbrand small{display:none}.search-wrap{width:100%;max-width:none}.search-wrap input{min-height:43px}.shortcut{display:none}.content{padding:22px 16px calc(98px + env(safe-area-inset-bottom))}.hero{padding:22px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:25;background:#131b29f7;backdrop-filter:blur(12px);border-top:1px solid var(--stroke);padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -9px 30px #05091160}.tab{min-height:54px;color:#9eafc8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;border-radius:9px;text-decoration:none;font-size:10px;line-height:1.25;padding:5px 2px;border:0;background:transparent}.tab .ico{font-size:20px;line-height:23px}.tab[aria-current=page]{background:#243d4e;color:#b9f7e9}.tab:hover{text-decoration:none;color:white}.files-box{padding:0 13px}.file-row{grid-template-columns:minmax(0,1fr);gap:9px}.file-row .link-action,.file-row .unavailable{justify-self:start;text-align:left}.directory .files-box{padding:0 13px}.detail-cover{max-width:35%}.list-mode .tile-footer{width:75px}}
+@media(max-width:480px){.content{padding:20px 13px calc(100px + env(safe-area-inset-bottom))}.summary-grid{gap:8px}.stat-tile{padding:13px}.stat-tile b{font-size:22px}.jump-grid{grid-template-columns:1fr}.cards{grid-template-columns:minmax(0,1fr);gap:11px}.cards.gallery-mode{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-mode .tile-info{padding:11px}.gallery-mode .tile h3{font-size:13px;margin:4px 0 5px}.gallery-mode .tile p{display:none}.gallery-mode .tile-footer{padding:8px 10px;font-size:10px}.gallery-mode .tile-kind{font-size:10px}.toolbar{gap:6px}.chip{padding:7px 10px;font-size:12px;min-height:42px}.toolright{margin-left:0}.list-mode .cover,.list-mode .cover-empty{width:95px;min-width:95px}.list-mode .tile-footer{display:none}.detail-head{align-items:flex-start}.detail-cover{width:110px;max-width:35%}.kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kv-cell{padding:11px}.content-header h1{font-size:28px}.topbar{padding:9px 12px}.sidebar{width:min(288px,87vw)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* v0.6: catalog refinements and image viewer */
+.tile-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tile-badges .status{font-size:10px;padding:2px 7px}
+.version-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.version-list a{border:1px solid var(--stroke);background:var(--panel2);padding:10px 13px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center;color:var(--text)}
+.version-list a[aria-current="page"]{border-color:var(--accent);background:#24494c;color:#cffff1}
+.detail-cover button{border:0;padding:0;width:100%;background:transparent;cursor:zoom-in;display:block}
+.detail-cover img{width:100%;height:auto}
+.zoom-tip{font-size:11px;color:var(--soft);text-align:center;margin:5px 0}
+.file-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
+.image-viewer{max-width:min(1040px,95vw);max-height:94dvh;width:max-content;border:1px solid #425c77;border-radius:14px;padding:0;background:#0c1420;color:#f0f5fc;box-shadow:0 20px 90px #000b}
+.image-viewer::backdrop{background:#03070cdb}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--stroke)}
+.viewer-bar strong{max-width:min(72vw,720px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-bar button{background:#243650;color:#fff;border:1px solid var(--stroke);border-radius:8px;min-height:44px;min-width:44px;font-size:22px;cursor:pointer}
+.image-viewer img{display:block;max-width:90vw;max-height:calc(94dvh - 88px);object-fit:contain;margin:auto}
+.image-viewer p{margin:4px 15px 8px;color:var(--soft);font-size:12px}
+@media(max-width:480px){.image-viewer{max-width:97vw}.image-viewer img{max-width:95vw}.file-filters .chip{flex:1}}
+.directory-children{padding:0 6px 5px 12px}.directory-title{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!-- True static fallback: this remains readable if a previewer/browser blocks JavaScript. -->
+<div id="static-fallback" class="no-js"><div class="eyebrow">PROJECT CAPSULE · РЕЖИМ СОВМЕСТИМОСТИ</div>
+<h1>Lumen Desk</h1>
+<p class="muted">Этот просмотрщик не выполняет JavaScript. Ниже доступен обычный HTML-каталог с работающими ссылками и раскрывающимися карточками. Для полного интерфейса откройте файл в обычном браузере.</p>
+<nav class="static-links" aria-label="Статическая навигация">
+<a href="#static-builds">Builds</a>
+<a href="#static-docs">Documentation</a>
+<a href="#static-library">Archive and library</a>
+<a href="#static-history">History</a>
+<a href="#static-imports">Imported archives</a>
+<a href="#static-ai">For AI</a>
+<a href="#static-presets">Presets</a>
+<a href="#static-events">Рабочие события</a>
+<a href="#static-files">Файлы</a>
+</nav>
+<section id="static-builds"><h2>Builds · 2</h2>
+<details><summary><b>Lumen Desk · 0.1.0</b> <span class="muted">0.1.0</span></summary><p class="muted">A fictional source snapshot. The date is an archive label; successful execution is not claimed.</p><ul>
+<li><a href="releases/Lumen_Desk_0.1.0.zip">Lumen_Desk_0.1.0.zip</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+<details><summary><b>Lumen Desk · 0.2.0</b> <span class="muted">0.2.0</span></summary><p class="muted">A fictional source snapshot. The date is an archive label; successful execution is not claimed.</p><ul>
+<li><a href="releases/Lumen_Desk_0.2.0.zip">Lumen_Desk_0.2.0.zip</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+</section>
+<section id="static-docs"><h2>Documentation · 2</h2>
+<details><summary><b>Lumen Desk · guide</b> <span class="muted"></span></summary><p class="muted">A short guide for the fictional sample utility.</p><ul>
+<li><a href="docs/USER_GUIDE.md">USER_GUIDE.md</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+<details><summary><b>Lumen Desk · context and sources</b> <span class="muted"></span></summary><p class="muted">An explicit source map and synthetic state review. It does not claim that a real product was tested.</p><ul>
+<li><a href="ai/WORKING_SOURCE.json">WORKING_SOURCE.json</a> <span class="muted">· Demonstration material</span></li>
+<li><a href="ai/VERSION_SUMMARY.json">VERSION_SUMMARY.json</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+</section>
+<section id="static-library"><h2>Archive and library · 0</h2>
+</section>
+<section id="static-history"><h2>History · 0</h2>
+</section>
+<section id="static-imports"><h2>Imported archives · 0</h2>
+</section>
+<section id="static-ai"><h2>For AI · 1</h2>
+<details><summary><b>Portable project context</b> <span class="muted"></span></summary><p class="muted">Instructions, current state, decisions and source navigation.</p><ul>
+<li><a href="ai/SKILL.md">SKILL.md</a> <span class="muted">· AI instructions</span></li>
+<li><a href="PROJECT_STATE.md">PROJECT_STATE.md</a> <span class="muted">· Current state</span></li>
+<li><a href="DECISIONS.md">DECISIONS.md</a> <span class="muted">· Decisions</span></li>
+<li><a href="SOURCE_MAP.md">SOURCE_MAP.md</a> <span class="muted">· Source map</span></li>
+<li><a href="README_FIRST.md">README_FIRST.md</a> <span class="muted">· Entry point</span></li>
+</ul></details>
+</section>
+<section id="static-presets"><h2>Presets · 2</h2>
+<details><summary><b>Daylight</b> <span class="muted">1.0</span></summary><p class="muted">A synthetic appearance preset demonstrating the configurable gallery layout.</p><ul>
+<li><a href="presets/daylight.json">daylight.json</a> <span class="muted">· Demonstration material</span></li>
+<li><a href="presets/daylight.svg">daylight.svg</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+<details><summary><b>Midnight</b> <span class="muted">1.0</span></summary><p class="muted">A synthetic appearance preset demonstrating the configurable gallery layout.</p><ul>
+<li><a href="presets/midnight.json">midnight.json</a> <span class="muted">· Demonstration material</span></li>
+<li><a href="presets/midnight.svg">midnight.svg</a> <span class="muted">· Demonstration material</span></li>
+</ul></details>
+</section>
+<section id="static-events"><h2>События работы</h2><p class="muted">Записи из CLI, не автоматическая приёмка релиза.</p>
+</section>
+<section id="static-files"><h2>Все файлы — дерево архива</h2>
+<ul>
+<li><a href="PROJECT_STATE.md">PROJECT_STATE.md</a></li>
+<li><a href="DECISIONS.md">DECISIONS.md</a></li>
+<li><a href="SOURCE_MAP.md">SOURCE_MAP.md</a></li>
+<li><a href="README_FIRST.md">README_FIRST.md</a></li>
+</ul>
+<details class="directory"><summary>ai</summary><div class="directory-children">
+<ul>
+<li><a href="ai/SKILL.md">SKILL.md</a></li>
+<li><a href="ai/WORKING_SOURCE.json">WORKING_SOURCE.json</a></li>
+<li><a href="ai/VERSION_SUMMARY.json">VERSION_SUMMARY.json</a></li>
+</ul>
+</div></details>
+<details class="directory"><summary>docs</summary><div class="directory-children">
+<ul>
+<li><a href="docs/USER_GUIDE.md">USER_GUIDE.md</a></li>
+</ul>
+</div></details>
+<details class="directory"><summary>presets</summary><div class="directory-children">
+<ul>
+<li><a href="presets/daylight.svg">daylight.svg</a></li>
+<li><a href="presets/daylight.json">daylight.json</a></li>
+<li><a href="presets/midnight.svg">midnight.svg</a></li>
+<li><a href="presets/midnight.json">midnight.json</a></li>
+</ul>
+</div></details>
+<details class="directory"><summary>releases</summary><div class="directory-children">
+<ul>
+<li><a href="releases/Lumen_Desk_0.1.0.zip">Lumen_Desk_0.1.0.zip</a></li>
+<li><a href="releases/Lumen_Desk_0.2.0.zip">Lumen_Desk_0.2.0.zip</a></li>
+</ul>
+</div></details>
+<details class="directory"><summary>src</summary><div class="directory-children">
+<ul>
+<li><a href="src/lumen_notes.py">lumen_notes.py</a></li>
+</ul>
+</div></details>
+</section></div>
+<!-- Interactive mode: unlocked only after JS boots successfully. -->
+<div id="js-shell" class="shell" hidden>
+  <aside id="sidebar" class="sidebar" aria-label="Меню каталога">
+    <div class="brand"><span class="brand-symbol" aria-hidden="true">◇</span><div class="brand-text"><small>PROJECT CAPSULE</small><strong id="project-name"></strong></div></div>
+    <a class="navlink" href="LIBRARY.html"><span class="nav-icon" aria-hidden="true">▦</span>Библиотека · новый вид</a>
+    <nav id="main-nav" class="nav" aria-label="Разделы"></nav>
+    <div class="side-info"><b>● Локальный каталог</b><div>Без сервера и аккаунтов</div><div>Файлы проверяются отдельно</div></div>
+  </aside>
+  <button id="scrim" class="scrim" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbrand"><button id="menu-toggle" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Открыть меню">☰</button><div><div class="crumb" id="crumb">Обзор</div><small>Автономный архив проекта</small></div></div>
+      <label class="search-wrap" for="global-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="global-search" type="search" autocomplete="off" placeholder="Найти файл, сборку, тему…" aria-label="Поиск по всему архиву"><span class="shortcut" aria-hidden="true">Ctrl K</span><button id="clear-search" class="clear-search" type="button" aria-label="Очистить поиск" hidden>×</button></label>
+      <span class="topstatus">● Offline-ready</span>
+    </header>
+    <main id="content" class="content" tabindex="-1"></main>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Быстрая навигация"></nav>
+</div>
+<dialog id="image-viewer" class="image-viewer" aria-label="Просмотр изображения"><div class="viewer-bar"><strong id="viewer-title"></strong><button id="viewer-close" type="button" aria-label="Закрыть">×</button></div><img id="viewer-image" alt=""><p>Esc или кнопка × — закрыть</p></dialog>
+<script type="application/json" id="capsule-data">{"collections":[{"id":"overview","title":"Overview"},{"id":"builds","title":"Builds"},{"id":"docs","title":"Documentation"},{"id":"library","title":"Archive and library"},{"id":"history","title":"History"},{"id":"imports","title":"Imported archives"},{"id":"files","title":"All files"},{"id":"ai","title":"For AI"},{"id":"presets","title":"Presets","title_en":"Presets"}],"events":[],"files":[{"available":true,"display_name":"SKILL.md","id":"bootstrap-doc-1","path":"ai/SKILL.md","presence":"present","role":"AI instructions","sha256":"adaf458474ad74cacc9953e75b1777d79aa547f474bb460d9c1362f7f07d07fa","size_bytes":14933,"source":{"kind":"generated_bootstrap"},"url":"ai/SKILL.md"},{"available":true,"display_name":"PROJECT_STATE.md","id":"bootstrap-doc-2","path":"PROJECT_STATE.md","presence":"present","role":"Current state","sha256":"0fd459f01661c02cec94c4721a56fd90dd4f18400a69e13fbded58e7b4513b64","size_bytes":867,"source":{"kind":"generated_bootstrap"},"url":"PROJECT_STATE.md"},{"available":true,"display_name":"DECISIONS.md","id":"bootstrap-doc-3","path":"DECISIONS.md","presence":"present","role":"Decisions","sha256":"b49bc5f68c248f9f15f1f5e7e511145ee5c23add6679526fc4814ba58b5ff927","size_bytes":102,"source":{"kind":"generated_bootstrap"},"url":"DECISIONS.md"},{"available":true,"display_name":"SOURCE_MAP.md","id":"bootstrap-doc-4","path":"SOURCE_MAP.md","presence":"present","role":"Source map","sha256":"2a598dcbc166ad7f15df88f00562d139011b504f01256a7dde40b628a0024d83","size_bytes":522,"source":{"kind":"generated_bootstrap"},"url":"SOURCE_MAP.md"},{"available":true,"display_name":"README_FIRST.md","id":"bootstrap-doc-5","path":"README_FIRST.md","presence":"present","role":"Entry point","sha256":"0555e0ba04b130d3c6f0ce0952a122db51f6207e2578f5e84f70d6ba822cef16","size_bytes":621,"source":{"kind":"generated_bootstrap"},"url":"README_FIRST.md"},{"available":true,"category":"source","display_name":"lumen_notes.py","id":"demo-39e2ff01c2c01a3a","path":"src/lumen_notes.py","presence":"present","role":"Demonstration material","sha256":"1c2e67038283a3fd3ac9ea4cb4f96361c6ebb9681448817cc00000346a0ec7ff","size_bytes":220,"source":{"kind":"demonstration"},"url":"src/lumen_notes.py"},{"available":true,"category":"release","display_name":"Lumen_Desk_0.1.0.zip","id":"demo-8dcd2b4106fc8830","path":"releases/Lumen_Desk_0.1.0.zip","presence":"present","role":"Demonstration material","sha256":"ba6c60fcbd0c1d831c0c1eeac54fc2913025946eee3f72be120950d153b5a631","size_bytes":312,"source":{"kind":"demonstration"},"url":"releases/Lumen_Desk_0.1.0.zip"},{"available":true,"category":"release","display_name":"Lumen_Desk_0.2.0.zip","id":"demo-6d24bee2f81a9293","path":"releases/Lumen_Desk_0.2.0.zip","presence":"present","role":"Demonstration material","sha256":"7eb417c67ae19a8baa903c9423ab7897a9fb905aaaba9b57954295c30ee09b2e","size_bytes":312,"source":{"kind":"demonstration"},"url":"releases/Lumen_Desk_0.2.0.zip"},{"available":true,"category":"document","display_name":"USER_GUIDE.md","id":"demo-c9e79bd9c348b385","path":"docs/USER_GUIDE.md","presence":"present","role":"Demonstration material","sha256":"13efa8864c7942d2940a50306dab09088d21b3a6b3b553064454d1cdf720b279","size_bytes":177,"source":{"kind":"demonstration"},"url":"docs/USER_GUIDE.md"},{"available":true,"category":"image","display_name":"daylight.svg","id":"demo-bac1aa37585c44b5","path":"presets/daylight.svg","presence":"present","role":"Demonstration material","sha256":"13bfbc36cc13c78ceef6da89c818d7809c5b0e4137d70403562df617582b4bb6","size_bytes":396,"source":{"kind":"demonstration"},"url":"presets/daylight.svg"},{"available":true,"category":"data","display_name":"daylight.json","id":"demo-7f91504d5a8f45ee","path":"presets/daylight.json","presence":"present","role":"Demonstration material","sha256":"7ec41fb67b82623d22097c8702340ce2a6045759a51ff2fc79e04dea590e35a7","size_bytes":75,"source":{"kind":"demonstration"},"url":"presets/daylight.json"},{"available":true,"category":"image","display_name":"midnight.svg","id":"demo-d4b4652173938055","path":"presets/midnight.svg","presence":"present","role":"Demonstration material","sha256":"f200cf52f18b98a13e5ce6c0ab138156925cd0b06d546f92380ca4fb5a8aeae5","size_bytes":396,"source":{"kind":"demonstration"},"url":"presets/midnight.svg"},{"available":true,"category":"data","display_name":"midnight.json","id":"demo-4d851a15f9f840bb","path":"presets/midnight.json","presence":"present","role":"Demonstration material","sha256":"005282edf12c9f68955ad41fa83c724639fa08ee869c6e4032c22a17af0e385e","size_bytes":75,"source":{"kind":"demonstration"},"url":"presets/midnight.json"},{"available":true,"category":"data","display_name":"WORKING_SOURCE.json","id":"demo-a1fd254bef8ec68c","path":"ai/WORKING_SOURCE.json","presence":"present","role":"Demonstration material","sha256":"faf31a26559e4b069a8b89573829a36a2419c8da85cc6af46731c645a9aea026","size_bytes":520,"source":{"kind":"demonstration"},"url":"ai/WORKING_SOURCE.json"},{"available":true,"category":"data","display_name":"VERSION_SUMMARY.json","id":"demo-f225c5bbff0e6b6e","path":"ai/VERSION_SUMMARY.json","presence":"present","role":"Demonstration material","sha256":"ad1ad074dca3e21af4c554b0f15077e8a3230019f3c28c543e5b8a5cff149b81","size_bytes":1197,"source":{"kind":"demonstration"},"url":"ai/VERSION_SUMMARY.json"}],"items":[{"collection":"ai","description":"Instructions, current state, decisions and source navigation.","file_ids":["bootstrap-doc-1","bootstrap-doc-2","bootstrap-doc-3","bootstrap-doc-4","bootstrap-doc-5"],"id":"bootstrap-ai-bundle","source":{"kind":"generated_bootstrap"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Portable project context","type":"documentation"},{"collection":"builds","description":"A fictional source snapshot. The date is an archive label; successful execution is not claimed.","file_ids":["demo-8dcd2b4106fc8830"],"id":"lumen-0.1.0","platform":"Python / source","release_date":"2026-01-10","series_id":"lumen-desk","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Lumen Desk · 0.1.0","type":"release","version":"0.1.0"},{"collection":"builds","description":"A fictional source snapshot. The date is an archive label; successful execution is not claimed.","file_ids":["demo-6d24bee2f81a9293"],"id":"lumen-0.2.0","platform":"Python / source","release_date":"2026-02-14","series_id":"lumen-desk","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Lumen Desk · 0.2.0","type":"release","version":"0.2.0"},{"collection":"docs","description":"A short guide for the fictional sample utility.","file_ids":["demo-c9e79bd9c348b385"],"id":"guide","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Lumen Desk · guide","type":"documentation"},{"collection":"presets","description":"A synthetic appearance preset demonstrating the configurable gallery layout.","file_ids":["demo-7f91504d5a8f45ee","demo-bac1aa37585c44b5"],"id":"preset-daylight","preview_file_id":"demo-bac1aa37585c44b5","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Daylight","type":"preset","version":"1.0"},{"collection":"presets","description":"A synthetic appearance preset demonstrating the configurable gallery layout.","file_ids":["demo-4d851a15f9f840bb","demo-d4b4652173938055"],"id":"preset-midnight","preview_file_id":"demo-d4b4652173938055","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Midnight","type":"preset","version":"1.0"},{"collection":"docs","description":"An explicit source map and synthetic state review. It does not claim that a real product was tested.","file_ids":["demo-a1fd254bef8ec68c","demo-f225c5bbff0e6b6e"],"id":"demo-review","source":{"kind":"demonstration"},"status":{"channel":"unknown","functional":"not_tested","integrity":"hash_recorded","review":"unreviewed"},"title":"Lumen Desk · context and sources","type":"documentation"}],"manifest_url":"capsule.json","project":{"baseline":"Lumen Desk 0.2.0 · demonstration","brief":{"environment":"Python 3.10+ and its standard library for the sample utility. Capsule desktop viewing optionally uses PySide6.","known_issues":["Sample release records have not been accepted or functionally verified. They demonstrate independent status fields."],"next_step":"Browse builds and presets, inspect the selected source map, or preview a ZIP import.","stage":"Demonstration archive; no external product release is claimed."},"description":"A small demonstration archive for a fictional note-formatting utility.","id":"project-e8a230b5754f","language":"en","name":"Lumen Desk"},"schema_version":"0.1"}</script>
+<script>
+'use strict';
+(() => {
+ const data=JSON.parse(document.getElementById('capsule-data').textContent);
+ const collections=data.collections||[], allItems=data.items||[], allFiles=data.files||[], events=data.events||[];
+ const collById=new Map(collections.map(c=>[c.id,c]));const itemById=new Map(allItems.map(i=>[i.id,i]));const fileById=new Map(allFiles.map(f=>[f.id,f]));
+ const $=id=>document.getElementById(id), app=$('content'), nav=$('main-nav'), bot=$('bottom-nav'), input=$('global-search'), clear=$('clear-search'), side=$('sidebar'), toggle=$('menu-toggle'), scrim=$('scrim');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const txt=s=>String(s??'');const collTitle=id=>collById.get(id)?.title||id;
+ const icons={overview:'⌂',builds:'▣',themes:'▧',docs:'▤',history:'◷',imports:'⇩',files:'▦',ai:'◇',search:'⌕'};
+ const statusNames={unknown:'Не установлено',stable:'Стабильная',beta:'Бета',experimental:'Эксперимент',patch:'Патч',archived:'Архив',not_tested:'Не проверено запуском',passed:'Тест пройден',failed:'Тест провален',partial:'Частично',unreviewed:'Не принято',accepted:'Принято',rejected:'Отклонено',changes_requested:'Нужны правки',hash_recorded:'Хеш записан',hash_verified:'Хеш сверен',mismatch:'Ошибка хеша',missing:'Отсутствует'};
+ let section='overview', query='', themeKind='all', view='grid', sort='title', fileFilter='all';
+ const routeSection=id=>'#/'+encodeURIComponent(id);const routeItem=id=>'#/item/'+encodeURIComponent(id);const routeFile=id=>'#/file/'+encodeURIComponent(id);
+ function parseRoute(){let h=location.hash.slice(1)||'/overview';if(h[0]!=='/')h='/'+h;let seg=h.slice(1).split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});return seg[0]==='item'?{type:'item',id:seg.slice(1).join('/')}:seg[0]==='file'?{type:'file',id:seg.slice(1).join('/')}:({type:'section',id:seg[0]||'overview'});}
+ function status(v){let cls=['passed','accepted','hash_verified','stable'].includes(v)?'status-ok':['failed','rejected','mismatch','missing'].includes(v)?'status-danger':['beta','experimental','patch','changes_requested','partial'].includes(v)?'status-warn':'';return `<span class="status ${cls}">${esc(statusNames[v]||v||'Не установлено')}</span>`;}
+ function filesize(n){if(!Number.isFinite(n))return '';for(let u of ['Б','КБ','МБ','ГБ','ТБ']){if(n<1024||u==='ТБ')return `${Number(n.toFixed(u==='Б'?0:1))} ${u}`;n/=1024}return ''}
+ function filename(f){return f.display_name || f.path.split('/').filter(Boolean).slice(-1)[0]||f.path}
+ function eDate(e){if(!e.date)return '';const dt=new Date(e.date);const label=Number.isNaN(dt.getTime())?e.date:dt.toLocaleString('ru-RU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});return `<time datetime="${esc(e.date)}">${esc(label)}</time>`;}
+ function availableCount(){return allFiles.filter(f=>f.available).length}
+ function jump(id,desc){if(!collById.has(id))return '';return `<a class="jump" href="${routeSection(id)}"><span class="jump-icon" aria-hidden="true">${icons[id]||'▣'}</span><span><strong>${esc(collTitle(id))}</strong><span class="tiny">${esc(desc)}</span></span></a>`}
+ function preview(it){const f=fileById.get(it.preview_file_id);return f?.available&&f.url?`<img class="cover" loading="lazy" alt="Превью: ${esc(it.title)}" src="${esc(f.url)}">`:'<div class="cover-empty"><span aria-hidden="true">▧</span><span>Нет локального превью</span></div>'}
+ function itemCard(it){const isTheme=it.type==='theme';const hasFiles=(it.file_ids||[]).some(id=>fileById.get(id)?.available);const s=it.status||{};return `<article class="tile"><a class="tile-click" href="${routeItem(it.id)}">${isTheme?preview(it):''}<div class="tile-info"><span class="tile-kind">${esc(it.platform||it.type)}${it.version?' · '+esc(it.version):''}</span><h3>${esc(it.title)}</h3><p>${esc(it.description||'Описание не указано')}</p><div class="tile-badges">${status(s.channel)}${s.review==='accepted'?status('accepted'):''}</div></div></a><div class="tile-footer"><span>${hasFiles?'Есть доступные файлы':'Файлы не приложены'}</span><span class="tile-arrow" aria-hidden="true">↗</span></div></article>`}
+ function fileRow(f){const available=!!f.available;return `<div class="file-row"><div><div class="filename"><a href="${routeFile(f.id)}">${esc(filename(f))}</a></div><div class="filepath">${esc(f.path)}</div><div class="file-sub">${esc(f.category?('Категория: '+f.category):f.role==='original_archive'?'Исходный ZIP':f.role==='imported'?'Импортированный файл':f.role||'Файл')}${Number.isFinite(f.size_bytes)?' · '+filesize(f.size_bytes):''}${f.sha256?' · SHA-256 записан':''}</div></div>${available&&f.url?`<a class="link-action" href="${esc(f.url)}">Открыть файл ↗</a>`:'<span class="unavailable">Нет в текущем комплекте</span>'}</div>`}
+ function empty(text){return `<div class="empty">${esc(text)}</div>`}
+ function header(title,desc,eyebrow='КАТАЛОГ'){return `<div class="content-header"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div>`}
+ function filteredItems(id){const items=allItems.filter(i=>i.collection===id);if(id==='themes'&&themeKind!=='all')return items.filter(i=>(i.tags||[]).some(t=>t.toLowerCase()===themeKind));return items}
+ function sorted(items){return [...items].sort((a,b)=>sort==='version'?String(b.version||'').localeCompare(String(a.version||''),'ru',{numeric:true}):sort==='date'?String(b.release_date||'').localeCompare(String(a.release_date||'')):a.title.localeCompare(b.title,'ru',{numeric:true}))}
+ function buttons(opts,value,action){return opts.map(([v,label])=>`<button class="chip" type="button" data-action="${action}" data-value="${esc(v)}" aria-pressed="${v===value}">${esc(label)}</button>`).join('')}
+ function cardsGrid(items,isTheme=false){if(!items.length)return empty('Здесь пока нет записей.');return `<div class="cards ${isTheme?(view==='grid'?'gallery-mode':'list-mode'):(view==='list'?'list-mode':'')}" id="cards">${items.map(itemCard).join('')}</div>`}
+ function overview(){
+  const themes=allItems.filter(i=>i.type==='theme'&&i.collection==='themes').length;
+  const releases=allItems.filter(i=>i.type==='release').length;
+  const imported=allItems.filter(i=>i.source?.kind==='zip_import').length;
+  const classic=themes||releases;
+  const stats=classic?[[releases,'Сборки'],...(collById.has('themes')?[[themes,'Темы']]:[]),[allFiles.length,'Файловые записи'],[availableCount(),'Доступно здесь']]:[[allItems.length,'Объекты'],[imported,'Импортировано ZIP'],[allFiles.length,'Файловые записи'],[availableCount(),'Доступно здесь']];
+  const legacy=data.generated_from?.kind==='legacy_html';
+  const missing=allFiles.length-availableCount();
+  const navList=collections.filter(c=>!['overview','files','ai'].includes(c.id)&& (allItems.some(i=>i.collection===c.id) || (c.id==='history'&&events.length))); 
+  const jumps=navList.map(c=>jump(c.id,c.id==='imports'?'Новые ZIP и их содержимое':c.id==='builds'?'Версии и патчи':c.id==='themes'?'Галерея и версии':c.id==='docs'?'Руководства и SDK':c.id==='history'?'События и решения':'Открыть записи')).join('')+jump('files','Дерево папок и прямые ссылки')+jump('ai','Навигация по знаниям для LLM');
+  const latest=events.slice(-4).reverse();
+  return `<div class="hero"><span class="eyebrow">PROJECT CAPSULE · АВТОНОМНЫЙ АРХИВ</span><h1>${esc(data.project.name)}</h1><p>${esc(data.project.description||'Файлы, версии, история и контекст для следующего шага разработки.')}</p><div class="stats">${data.project.baseline?`<span class="stat">База: ${esc(data.project.baseline)}</span>`:''}${data.project.api?`<span class="stat">API: ${esc(data.project.api)}</span>`:''}<span class="stat">Работает без сервера</span></div></div>
+  <div class="summary-grid">${stats.map(([n,label])=>`<div class="stat-tile"><b>${n}</b><small>${esc(label)}</small></div>`).join('')}</div>
+  ${missing>0?`<div class="notice"><b>${legacy?'Неполная поставка старого архива':'Часть файлов не найдена'}:</b> ${missing} файловых целей отсутствуют в текущей папке. Ссылки на них отключены. ${legacy?'Это не означает отсутствия файлов в исходном проекте.':''}</div>`:''}
+  <div class="split"><section class="panel"><h2>Разделы проекта</h2><div class="jump-grid">${jumps}</div></section><section class="panel"><h2>Последние события</h2>${latest.length?latest.map(e=>`<div class="update">${eDate(e)}<p>${esc(e.description||e.kind)}</p></div>`).join(''):'<p>История пока пустая. Добавьте ZIP через утилиту импорта.</p>'}<p class="tip">Физическая целостность, функциональные тесты и приёмка фиксируются отдельно. Каталог не повышает статусы сам.</p></section></div>`;
+ }
+
+ function collectionView(id){
+  const isTheme=id==='themes',items=sorted(filteredItems(id));
+  const descriptions={builds:'Релизы и патчи с указанием статусов и состава поставки.',themes:'Темы и визуальные ассеты. Фильтрация работает без сети.',docs:'Справочники, SDK, инструкции и связанные материалы.',history:'Хронология сборок, тестов, зависимостей и решений без автоматического повышения статусов.',imports:'Импортированные ZIP-архивы. Файлы сохранены по отдельным папкам без запуска кода.'};
+  const desc=descriptions[id]||'Объекты этого раздела с описаниями, файлами и историей.';
+  const filter=isTheme?`<div class="toolbar">${buttons([['all','Все темы'],['hybrid','Hybrid'],['fullscreen','Fullscreen']],themeKind,'kind')}<span class="toolright"></span>${buttons([['grid','▦ Плитка'],['list','☰ Список']],view,'view')}</div>`:`<div class="toolbar"><span class="muted tiny">${items.length} объектов</span><span class="toolright"></span>${buttons([['grid','Плитка'],['list','Список']],view,'view')}<select id="sort-select" class="select" aria-label="Сортировка"><option value="title" ${sort==='title'?'selected':''}>По названию</option><option value="version" ${sort==='version'?'selected':''}>По версии</option><option value="date" ${sort==='date'?'selected':''}>По дате</option></select></div>`;
+  if(id==='history')return `${header(collTitle(id),desc)}${eventPanel()}`;
+  return `${header(collTitle(id),desc)}${filter}${cardsGrid(items,isTheme)}`;
+ }
+
+ function evidenceLink(e,key,label){const url=e[key+'_url'],path=e[key+'_path'];return url?`<a class="chip" href="${esc(url)}">${label} ↗</a>`:path?`<span class="tiny muted">${label}: ${esc(path)} (отсутствует)</span>`:'';}
+ function workflowEvent(e){
+  const workflow=['build','test','dependency'].includes(e.kind);
+  if(!workflow)return `<div class="update">${eDate(e)}<p>${esc(e.description||e.kind)}</p></div>`;
+  const outcome=e.result==='passed'?'Успешно':e.result==='failed'?'Ошибка':'Зарегистрировано';
+  const cls=e.result==='passed'?'status-ok':e.result==='failed'?'status-danger':'';
+  const provenance=e.source?.verification==='tool_captured'?'Код завершения получен CLI':'Запись со слов вызывающей стороны';
+  const d=e.details||{};
+  return `<article class="workflow-event ${e.result==='failed'?'workflow-failed':''}"><div class="workflow-heading"><span class="status ${cls}">${esc(e.kind==='build'?'Сборка':e.kind==='test'?'Тесты':'Зависимость')} · ${esc(outcome)}</span>${eDate(e)}</div><div class="workflow-title">${esc(e.description||'')}</div><div class="workflow-meta">${esc(provenance)}${e.item_id?' · '+esc(e.item_id):''}</div>${d.command?`<div class="workflow-cmd mono">${esc(d.command)}</div>`:''}<div class="workflow-links">${evidenceLink(e,'artifact','Артефакт')}${evidenceLink(e,'log','Отчёт/лог')}</div></article>`;
+ }
+ function eventPanel(){if(!events.length)return empty('Событий пока нет. Запись появится после команды tools/workflow.py.');return `<section class="panel" style="margin-bottom:20px"><div class="headline-row"><h2>История операций (${events.length})</h2><span class="muted tiny">Завершённые сборки, тесты и изменения зависимостей</span></div><div class="workflow-feed">${[...events].reverse().slice(0,150).map(workflowEvent).join('')}</div>${events.length>150?`<p class="muted tiny">Показаны последние 150 событий; все данные сохранены в capsule.json.</p>`:''}</section>`}
+ function versionPanel(it){
+  if(!it.series_id)return '';
+  const peers=allItems.filter(i=>i.series_id===it.series_id&&i.type===it.type).sort((a,b)=>String(b.release_date||'').localeCompare(String(a.release_date||''))||String(b.version||'').localeCompare(String(a.version||''),'ru',{numeric:true}));
+  if(peers.length<2)return '';
+  return `<h2 class="section-title">История версий · ${esc(it.series_id)}</h2><div class="version-list">${peers.map(p=>`<a href="${routeItem(p.id)}" ${p.id===it.id?'aria-current="page"':''}>${esc(p.version||p.title)}${p.release_date?' · '+esc(p.release_date):''}</a>`).join('')}</div>`;
+ }
+ function detail(it){
+  const files=(it.file_ids||[]).map(id=>fileById.get(id)).filter(Boolean);const s=it.status||{};const img=fileById.get(it.preview_file_id);
+  const cover=it.type==='theme'?`<div class="detail-cover">${img?.available&&img.url?`<button type="button" data-action="zoom" data-value="${esc(img.id)}" aria-label="Увеличить ${esc(it.title)}">${preview(it)}</button><div class="zoom-tip">Нажмите для увеличения</div>`:preview(it)}</div>`:'';
+  const attached=events.filter(e=>e.item_id===it.id).slice(-6).reverse();
+  return `<a class="back-link" href="${routeSection(it.collection)}">← ${esc(collTitle(it.collection))}</a><div class="detail-head">${cover}<div><div class="eyebrow">${esc(it.platform||it.type||'ОБЪЕКТ')}${it.version?' · '+esc(it.version):''}</div><h1>${esc(it.title)}</h1><p>${esc(it.description||'Описание отсутствует')}</p>${it.release_date?`<p class="tip">Дата: ${esc(it.release_date)}</p>`:''}</div></div><div class="kv"><div class="kv-cell"><small>Канал</small>${status(s.channel)}</div><div class="kv-cell"><small>Целостность</small>${status(s.integrity)}</div><div class="kv-cell"><small>Функциональные тесты</small>${status(s.functional)}</div><div class="kv-cell"><small>Приёмка</small>${status(s.review)}</div></div>
+  ${versionPanel(it)}<h2 class="section-title">Файлы (${files.length})</h2>${files.length?`<div class="files-box">${files.map(fileRow).join('')}</div>`:empty('К объекту не прикреплены файлы.')}<div class="notice" style="margin-top:21px"><b>Происхождение:</b> ${esc(it.source?.kind||'неизвестно')}. Наличие файла и записанный SHA-256 не подтверждают запуск и приёмку.</div>${(it.relations||[]).length?`<h2 class="section-title">Связанные объекты</h2><div class="toolbar">${it.relations.filter(r=>itemById.has(r.item_id)).map(r=>`<a class="chip" href="${routeItem(r.item_id)}">${esc(r.type==='supersedes'?'Предыдущая версия: ':'')}${esc(itemById.get(r.item_id).title)} ↗</a>`).join('')}</div>`:''}
+  ${attached.length?`<h2 class="section-title">История этой записи</h2><section class="panel">${attached.map(workflowEvent).join('')}</section>`:''}`;
+ }
+
+ function fileOwners(f){
+  const owners=allItems.filter(it=>(it.file_ids||[]).includes(f.id));
+  return owners.length?`<h2 class="section-title">Связанные объекты</h2><div class="toolbar">${owners.map(it=>`<a class="chip" href="${routeItem(it.id)}">${esc(it.title)} ↗</a>`).join('')}</div>`:'<p class="tip">Этот файл пока не привязан к объектам каталога.</p>';
+ }
+ function oneFile(f){return `<a class="back-link" href="${routeSection('files')}">← Все файлы</a>${header(filename(f),f.path,'ФАЙЛ')}<div class="kv"><div class="kv-cell"><small>Роль</small>${esc(f.role||'—')}<small>Категория (по имени)</small>${esc(f.category||'Не назначена')}</div><div class="kv-cell"><small>Наличие в комплекте</small>${f.available?'<span class="status status-ok">В комплекте</span>':'<span class="status status-danger">Отсутствует</span>'}</div><div class="kv-cell"><small>Размер</small>${Number.isFinite(f.size_bytes)?filesize(f.size_bytes):'Не известен'}</div><div class="kv-cell"><small>SHA-256</small>${f.sha256?'Записан':'Не указан'}</div></div>${f.sha256?`<div class="panel"><strong>Записанное значение SHA-256</strong><p class="mono">${esc(f.sha256)}</p><p class="tip">Записанное значение само по себе не доказывает, что файл был сверен.</p></div>`:''}<div class="panel">${fileRow(f)}</div>${fileOwners(f)}`;}
+
+ function allFileView(){
+  const choices=[['all','Все'],['available','Доступные'],['missing','Отсутствующие'],['archive','Архивы'],['image','Изображения'],['document','Документы'],['source','Исходники'],...(allFiles.some(f=>f.category==='theme')?[['theme','Темы']]:[]),['uncategorized','Без категории'],['unlinked','Без связи']];
+  const filtered=allFiles.filter(f=>fileFilter==='all'||(fileFilter==='available'&&f.available)||(fileFilter==='missing'&&!f.available)||(fileFilter==='archive'&&/\.(zip|7z|rar|tar|gz|xz)$/i.test(f.path))||(fileFilter==='image'&&/\.(png|jpe?g|webp|gif|avif)$/i.test(f.path))||(fileFilter==='document'&&(f.category==='document'||(!f.category&&/\.(md|txt|pdf|html|json|yaml|yml)$/i.test(f.path))))||(fileFilter==='source'&&f.category==='source')||(fileFilter==='theme'&&f.category==='theme')||(fileFilter==='uncategorized'&&!f.category)||(fileFilter==='unlinked'&&!allItems.some(it=>(it.file_ids||[]).includes(f.id))));
+  const branch=()=>({dirs:new Map(),files:[],count:0});
+  const root=branch();
+  function directory(parts, increment=0){
+    let node=root;
+    for(const part of parts){
+      if(!node.dirs.has(part))node.dirs.set(part,branch());
+      node=node.dirs.get(part);
+      node.count+=increment;
+    }
+    return node;
+  }
+  if(fileFilter==='all')for(const path of data.archive_directories||[])directory(path.split('/'));
+  for(const file of filtered){
+    const parts=file.path.split('/');
+    directory(parts.slice(0,-1),1).files.push(file);
+  }
+  function tree(node){
+    const dirs=[...node.dirs].sort(([a],[b])=>a.localeCompare(b,'ru'));
+    return (node.files.length?`<div class="files-box">${node.files.map(fileRow).join('')}</div>`:'')+
+      dirs.map(([name,child])=>`<details class="directory"><summary><span class="directory-title">▣ ${esc(name)}</span><span class="directory-count">${child.count}</span></summary><div class="directory-children">${tree(child)}</div></details>`).join('');
+  }
+  return `${header('Все файлы','Дерево архива. Раскройте папку или воспользуйтесь поиском.') }<div class="toolbar"><span class="status">${filtered.length} / ${allFiles.length} файлов</span></div><div class="file-filters">${buttons(choices,fileFilter,'file-filter')}</div>${root.dirs.size||root.files.length?tree(root):empty('Нет файлов по выбранному фильтру.')}`;
+ }
+
+ function aiView(){
+  const docs=[['ai/SKILL.md','SKILL.md','Правила переносимой работы с любым ИИ'],['PROJECT_STATE.md','PROJECT_STATE.md','Короткая актуальная выжимка проекта'],['SOURCE_MAP.md','SOURCE_MAP.md','Карта исходников и навигация по кодовой базе'],['DECISIONS.md','DECISIONS.md','Принятые решения и ограничения'],['AI_WORKLOG.md','AI_WORKLOG.md','Отобранные вручную факты из журнала операций; не утверждения о приёмке'],['AI_KNOWLEDGE_REVIEWS.json','AI_KNOWLEDGE_REVIEWS.json','Реестр include/dismiss с источниками и контрольными суммами событий'],['AI_CONTEXT_REVIEW.md','AI_CONTEXT_REVIEW.md','Вопросы и события, требующие внимания'],['ARCHITECTURE.md','ARCHITECTURE.md','Архитектура, если документ существует'],['capsule.json','capsule.json','Единый реестр версий и файлов']];
+  return `${header('Для ИИ','Переносимый контекст: Markdown-файлы и JSON без привязки к конкретной LLM.')}<div class="notice"><b>Рекомендуемый порядок:</b> SKILL → состояние проекта → карта исходников → рассмотренные события AI_WORKLOG → нужные документы и код. Не загружайте весь архив в модель без необходимости.</div><div class="ai-grid">${docs.map(([path,name,desc],i)=>{const f=allFiles.find(f=>f.path===path);return `<div class="ai-box"><span class="eyebrow">${String(i+1).padStart(2,'0')}</span><strong>${esc(name)}</strong><p>${esc(desc)}</p>${(f?.available&&f.url)||(path==='capsule.json'&&data.manifest_url)?`<a href="${esc(f?.url||data.manifest_url)}" class="link-action">Открыть файл ↗</a>`:`<span class="tiny muted">${f?'Не вложен':'Не зарегистрирован в архиве'}</span>`}</div>`}).join('')}</div><h2 class="section-title">Границы автоматизации</h2><div class="panel"><p>Включение события в AI_WORKLOG — только отбор фактической записи в память, не принятие решения. Хеш, запуск приложения и художественная приёмка — три разные проверки. Импорт ZIP не обозначает релиз как проверенный.</p><p>Создавайте резервные копии полного проекта перед крупными изменениями. Генератор HTML не переписывает исходные файлы.</p></div>`;
+ }
+
+ function hits(){const q=query.trim().toLocaleLowerCase();if(!q)return {items:[],files:[],events:[]};const filtered=allItems.filter(i=>[i.id,i.title,i.description,i.version,i.platform,i.series_id,i.release_date,(i.tags||[]).join(' ')].join(' ').toLocaleLowerCase().includes(q));const files=allFiles.filter(f=>[f.id,f.path,f.role,f.display_name].join(' ').toLocaleLowerCase().includes(q)).sort((a,b)=>{const rank=f=>{const name=(f.display_name||f.path.split('/').pop()).toLocaleLowerCase();return name.startsWith(q)?0:name.includes(q)?1:2};return rank(a)-rank(b)||a.path.localeCompare(b.path)});const ev=events.filter(e=>[e.kind,e.description,e.result,e.details?.command,e.details?.package,e.details?.old_version,e.details?.new_version,e.item_id].join(' ').toLocaleLowerCase().includes(q)).reverse();return {items:filtered,files,events:ev};}
+ function searchView(){const {items,files,events:ev}=hits();return `${header('Поиск по архиву',query?'Запрос: '+query:'Начните вводить название, версию, событие или имя файла.','ГЛОБАЛЬНЫЙ ПОИСК')} ${!query?empty('Введите запрос в строку поиска выше.'):!items.length&&!files.length&&!ev.length?empty('Ничего не найдено. Попробуйте другое слово.'): `<h2 class="section-title">Объекты (${items.length})</h2>${items.length?cardsGrid(items):empty('Объектов не найдено.')}<h2 class="section-title">События (${ev.length})</h2>${ev.length?`<div class="workflow-feed">${ev.slice(0,30).map(workflowEvent).join('')}</div>`:empty('Событий не найдено.')}<h2 class="section-title">Файлы (${files.length})</h2>${files.length?`<div class="files-box">${files.map(fileRow).join('')}</div>`:empty('Файлов не найдено.')}`}`;}
+ function navItems(){let primary=collections.filter(c=>!['ai'].includes(c.id));return primary.map(c=>`<a class="navlink" href="${routeSection(c.id)}" ${section===c.id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icons[c.id]||'▣'}</span>${esc(c.title)}</a>`).join('')+(collById.has('ai')?'<div class="nav-group" style="margin-top:18px">ИНСТРУМЕНТЫ</div>'+`<a class="navlink" href="${routeSection('ai')}" ${section==='ai'?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">◇</span>${esc(collTitle('ai'))}</a>`:'')}
+ function bottom(){
+  const hasBuilds=allItems.some(i=>i.collection==='builds');
+  const hasThemes=allItems.some(i=>i.collection==='themes');
+  const tabs=[['overview','⌂','Главная']];
+  if(hasBuilds&&hasThemes){
+   tabs.push(['builds','▣','Сборки'],['themes','▧','Темы'],['history','◷','История']);
+  }else if(hasBuilds||hasThemes){
+   const key=hasBuilds?'builds':'themes';
+   tabs.push([key,icons[key],collTitle(key)],['history','◷','История'],['files','▦','Файлы']);
+  }else{
+   tabs.push(['history','◷','История'],['files','▦','Файлы'],['ai','◇','Для ИИ']);
+  }
+  return tabs.filter(([id])=>collById.has(id)).map(([id,icon,label])=>`<a class="tab" href="${routeSection(id)}" ${section===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${icon}</span>${esc(label)}</a>`).join('')+`<button class="tab" type="button" data-action="open-menu" aria-label="Другие разделы"><span class="ico" aria-hidden="true">☰</span>Ещё</button>`;
+ }
+ function showImage(id){const f=fileById.get(id);if(!f?.available||!f.url)return;const dialog=$('image-viewer'), img=$('viewer-image');img.src=f.url;img.alt='Превью: '+filename(f);$('viewer-title').textContent=filename(f);if(typeof dialog.showModal==='function')dialog.showModal();else window.open(f.url,'_blank');}
+ $('viewer-close').addEventListener('click',()=>$('image-viewer').close());
+ $('image-viewer').addEventListener('click',e=>{if(e.target===$('image-viewer'))$('image-viewer').close()});
+ function closeMenu(){side.classList.remove('is-open');scrim.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Открыть меню');document.body.style.overflow=''}
+ function openMenu(){side.classList.add('is-open');scrim.classList.add('is-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Закрыть меню');document.body.style.overflow='hidden'}
+ function render(shouldScroll=true){const route=parseRoute();let target=null; if(route.type==='item')target=itemById.get(route.id);else if(route.type==='file')target=fileById.get(route.id);section=route.type==='section'?(route.id==='search'?'search':collById.has(route.id)?route.id:'overview'):route.type==='item'?(target?.collection||'overview'):'files';
+  $('crumb').textContent=route.type==='item'&&target?target.title:route.type==='file'&&target?filename(target):section==='search'?'Поиск':collTitle(section);
+  nav.innerHTML='<div class="nav-group">БИБЛИОТЕКА</div>'+navItems();bot.innerHTML=bottom();
+  if(route.type==='item'){app.innerHTML=target?detail(target):header('Запись не найдена','Возможно, этот объект был удалён из реестра.');}
+  else if(route.type==='file'){app.innerHTML=target?oneFile(target):header('Файл не найден','Путь отсутствует в реестре.');}
+  else if(section==='overview')app.innerHTML=overview();
+  else if(section==='files')app.innerHTML=allFileView();
+  else if(section==='ai')app.innerHTML=aiView();
+  else if(section==='search')app.innerHTML=searchView();
+  else app.innerHTML=collectionView(section);
+  if(shouldScroll)window.scrollTo(0,0);
+ }
+ function navigateHash(){closeMenu();if(location.hash!=='#/search'&&query){query='';input.value='';clear.hidden=true;}render()}
+ document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;const v=b.dataset.value;
+  if(a==='open-menu'){openMenu();return}if(a==='kind'){themeKind=v;render(false);return}if(a==='view'){view=v;render(false);return}if(a==='file-filter'){fileFilter=v;render(false);return}if(a==='zoom'){showImage(v);return}
+ });
+ $('menu-toggle').addEventListener('click',()=>side.classList.contains('is-open')?closeMenu():openMenu());$('scrim').addEventListener('click',closeMenu);
+ side.addEventListener('click',e=>{if(e.target.closest('a[href^="#/"]'))closeMenu()});bot.addEventListener('click',e=>{if(e.target.closest('a[href^="#/"]'))closeMenu()});
+ app.addEventListener('change',e=>{if(e.target.id==='sort-select'){sort=e.target.value;render(false)}});
+ input.addEventListener('input',()=>{query=input.value;clear.hidden=!query;if(location.hash!=='#/search'){location.hash='#/search'}else render(false)});
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){query='';input.value='';clear.hidden=true;render(false);input.blur()}});
+ clear.addEventListener('click',()=>{query='';input.value='';clear.hidden=true;if(location.hash==='#/search')render(false);input.focus()});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select()}else if(e.key==='Escape'){closeMenu();}});
+ window.addEventListener('hashchange',navigateHash);
+ $('project-name').textContent=data.project.name||'Проект';$('static-fallback').hidden=true;$('js-shell').hidden=false;render();
+})();
+</script>
+</body>
+</html>

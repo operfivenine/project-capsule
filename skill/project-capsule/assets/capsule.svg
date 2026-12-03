@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Project Capsule</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#253A56"/><stop offset="1" stop-color="#111B30"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#B8FFF0"/><stop offset="1" stop-color="#57D8C0"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#839AFF"/><stop offset="1" stop-color="#526DDF"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="57" fill="url(#tile)" stroke="#344964" stroke-width="2"/>
+  <g transform="rotate(-42 128 128)">
+    <rect x="42" y="95" width="172" height="82" rx="41" fill="#0B1528" opacity=".54"/>
+    <path d="M128 87H83a41 41 0 0 0 0 82h45z" fill="url(#mint)"/>
+    <path d="M128 87h45a41 41 0 0 1 0 82h-45z" fill="url(#blue)"/>
+    <path d="M128 89v78" stroke="#263B76" stroke-opacity=".36" stroke-width="3"/>
+    <path d="M58 124c2-14 13-25 27-27h25" fill="none" stroke="#FFF" stroke-opacity=".52" stroke-width="6" stroke-linecap="round"/>
+    <path d="M145 97h26c11 0 20 5 26 13" fill="none" stroke="#FFF" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "project": "Lumen Desk",
+  "version": "0.2.0",
+  "build": 2,
+  "platform": "Python / source",
+  "item_id": "demo-review",
+  "verdict_en": "Demonstration only. Files and a selected source map are present; functional verification and user acceptance are not claimed.",
+  "verdict_ru": "Только демонстрация. Файлы и выбранная карта исходников сохранены; функциональная проверка и приёмка не заявляются.",
+  "confirmed_en": [
+    "The example data was generated locally and contains no personal project files."
+  ],
+  "confirmed_ru": [
+    "Пример создан из синтетических данных и не содержит файлов личных проектов."
+  ],
+  "issues_en": [
+    "No real-world release or test coverage is represented."
+  ],
+  "issues_ru": [
+    "Реальный релиз и покрытие испытаниями не заявляются."
+  ],
+  "scope_en": "Synthetic example; no conversation history was imported.",
+  "scope_ru": "Синтетический пример; история диалогов не импортировалась."
+}

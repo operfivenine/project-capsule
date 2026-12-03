@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "registry_fingerprint": "1f7dca5f9eef7d45fac123609f5e7e4783802374f1eeb1b1d62108b43fcbc163",
+  "documents": {
+    "PROJECT_STATE.md": "0fd459f01661c02cec94c4721a56fd90dd4f18400a69e13fbded58e7b4513b64",
+    "SOURCE_MAP.md": "2a598dcbc166ad7f15df88f00562d139011b504f01256a7dde40b628a0024d83"
+  },
+  "context_sources": {
+    "ai/WORKING_SOURCE.json": "faf31a26559e4b069a8b89573829a36a2419c8da85cc6af46731c645a9aea026",
+    "ai/VERSION_SUMMARY.json": "ad1ad074dca3e21af4c554b0f15077e8a3230019f3c28c543e5b8a5cff149b81"
+  }
+}

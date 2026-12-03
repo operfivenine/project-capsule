@@ -1,0 +1,24 @@
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -X utf8 -B -m unittest discover -s tests -p "test_*.py"
+      - run: python -B scripts/build_demo.py
+      - run: python -B tools/check_context.py --root examples/Lumen-Desk
+      - run: python -B scripts/check_distribution.py

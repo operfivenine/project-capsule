@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-03",
+  "project": "Lumen Desk",
+  "version": "0.2.0",
+  "build": 2,
+  "platform": "Python / source",
+  "files": [
+    {
+      "logical_path": "lumen_notes.py",
+      "file_id": "demo-39e2ff01c2c01a3a",
+      "path": "src/lumen_notes.py",
+      "sha256": "1c2e67038283a3fd3ac9ea4cb4f96361c6ebb9681448817cc00000346a0ec7ff",
+      "layer": "selected-demo-source"
+    }
+  ],
+  "build_references": [],
+  "verification": "Synthetic demonstration. No runtime test or external release is claimed."
+}

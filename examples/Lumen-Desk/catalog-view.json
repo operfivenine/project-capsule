@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Обзор проекта",
+      "title_en": "Project overview",
+      "icon": "home"
+    },
+    {
+      "id": "all",
+      "title": "Все материалы",
+      "title_en": "All materials",
+      "icon": "grid",
+      "description": "Дерево папок и прямые ссылки",
+      "description_en": "Folder tree and direct links"
+    },
+    {
+      "id": "builds",
+      "title": "Сборки и версии",
+      "title_en": "Builds and versions",
+      "icon": "build",
+      "collections": [
+        "builds"
+      ],
+      "description": "Версии и патчи",
+      "description_en": "Versions and patches"
+    },
+    {
+      "id": "presets",
+      "title": "Пресеты",
+      "title_en": "Presets",
+      "description": "Галерея демонстрационных оформлений",
+      "description_en": "Demonstration appearance gallery",
+      "icon": "theme",
+      "collections": [
+        "presets"
+      ],
+      "layout": "gallery"
+    },
+    {
+      "id": "docs",
+      "title": "Документация",
+      "title_en": "Documentation",
+      "icon": "docs",
+      "collections": [
+        "docs"
+      ],
+      "description": "Руководства и SDK",
+      "description_en": "Guides and SDK"
+    },
+    {
+      "id": "library",
+      "title": "Архив и библиотека",
+      "title_en": "Archive and library",
+      "icon": "archive",
+      "collections": [
+        "library",
+        "imports"
+      ],
+      "description": "Материалы и редакции",
+      "description_en": "Materials and editions"
+    },
+    {
+      "id": "favorites",
+      "title": "Избранное",
+      "title_en": "Favorites",
+      "icon": "star"
+    },
+    {
+      "id": "ai",
+      "title": "Для ИИ",
+      "title_en": "For AI",
+      "icon": "ai",
+      "description": "Навигация по знаниям для LLM",
+      "description_en": "Knowledge navigation for LLMs"
+    }
+  ],
+  "overview_sections": [
+    "builds",
+    "presets",
+    "docs",
+    "library",
+    "all",
+    "ai"
+  ]
+}
