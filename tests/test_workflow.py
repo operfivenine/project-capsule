@@ -63,6 +63,17 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue((self.root / 'INDEX.html').exists())
         self.assertIn('workflow-failed', (self.root / 'INDEX.html').read_text())
 
+    def test_run_through_project_directory_alias(self):
+        alias = self.root.parent / 'project-alias'
+        try:
+            alias.symlink_to(self.root, target_is_directory=True)
+        except OSError:
+            self.skipTest('Directory symlinks are unavailable')
+        result = workflow.run(alias / 'capsule.json', 'test',
+                              [sys.executable, '-c', 'print("alias works")'])
+        self.assertEqual(0, result['exit_code'])
+        self.assertIn('alias works', (self.root / result['log_path']).read_text())
+
     def test_idempotent_key_and_conflict(self):
         a = workflow.record(self.manifest, 'dependency', package='one', old='1', new='2', event_key='upgrade-1')
         b = workflow.record(self.manifest, 'dependency', package='one', old='1', new='2', event_key='upgrade-1')

@@ -242,7 +242,9 @@ def run(manifest: Path, kind: str, argv: list[str], *, summary='', artifact=None
 
 
 def _run_locked(manifest, kind, argv, summary, artifact, item_id, event_key, cwd, timeout, log):
-    root = manifest.parent
+    # locate() returns canonical paths; compare its result against the same root.
+    # macOS /var and Windows runner temp folders can resolve through aliases.
+    root = manifest.parent.resolve()
     state = _load(manifest)
     summary = _short(summary, 'summary', 1000)
     item_id = _short(item_id, 'item ID', 128)
